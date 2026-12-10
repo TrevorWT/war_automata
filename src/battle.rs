@@ -98,7 +98,7 @@ impl Battle {
         if self.outcome() != Outcome::Ongoing {
             return;
         }
-        let first = if self.round % 2 == 0 {
+        let first = if self.round.is_multiple_of(2) {
             self.first_mover
         } else {
             self.first_mover.opponent()

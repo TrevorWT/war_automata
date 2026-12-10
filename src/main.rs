@@ -146,7 +146,7 @@ fn kind_outline(kind: UnitKind) -> Option<Color> {
 fn kind_note(kind: UnitKind) -> &'static str {
     match kind {
         UnitKind::Basic => "fights touching enemies",
-        UnitKind::Healer => "heals touching allies (white outline)",
+        UnitKind::Healer => "heals touching allies (green outline)",
         UnitKind::Priest => "converts all touching enemies (gold outline)",
         UnitKind::Commander => "tough, +1 damage and +1 healing to touching allies (black outline)",
     }
@@ -332,7 +332,7 @@ struct Flash {
 /// with Blue, and so on, so neither side keeps the opening advantage.
 fn new_battle(setup: &Setup, seed: &mut u64, games_played: u32) -> Battle {
     *seed = seed.wrapping_add(1);
-    let first = if games_played % 2 == 0 {
+    let first = if games_played.is_multiple_of(2) {
         Team::Red
     } else {
         Team::Blue

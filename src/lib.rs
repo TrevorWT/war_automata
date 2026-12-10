@@ -1,3 +1,11 @@
+//! War Automata: a grid-based battle simulation where units follow
+//! simple local rules.
+//!
+//! Use [`Setup`] to place units for each team, then turn the board into a
+//! [`Battle`] and call [`Battle::round`] until [`Battle::outcome`] is no
+//! longer [`Outcome::Ongoing`]. The binary (`src/main.rs`) draws this with
+//! Macroquad.
+
 mod battle;
 mod board;
 mod rules;
